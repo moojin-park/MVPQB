@@ -1,0 +1,188 @@
+:root {
+  --field-top: #4f8f42;
+  --field-bottom: #2f5f2a;
+  --hud-bg: rgba(0, 0, 0, 0.45);
+  --hud-text: #f8f8f8;
+  --accent: #ffd54a;
+  --good: #63e17b;
+  --bad: #ff6a6a;
+  --line: rgba(255, 255, 255, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1b2a1a;
+  color: var(--hud-text);
+  font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+  background: linear-gradient(to bottom, var(--field-top), var(--field-bottom));
+}
+
+#hud {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  padding: 10px;
+  z-index: 10;
+}
+
+#scoreBox,
+#timeBox,
+#meterBox {
+  position: absolute;
+  background: var(--hud-bg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  backdrop-filter: blur(2px);
+}
+
+#scoreBox {
+  left: 10px;
+  top: 10px;
+  min-width: 110px;
+}
+
+#timeBox {
+  left: 10px;
+  top: 58px;
+  min-width: 110px;
+}
+
+#meterBox {
+  right: 10px;
+  top: 10px;
+  width: min(38vw, 300px);
+}
+
+.meterLabel {
+  font-size: 12px;
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#meterBars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+
+.meterBar {
+  height: 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.meterBar.filled {
+  background: linear-gradient(to bottom, #fff08a, #ffc107);
+}
+
+#message {
+  position: fixed;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: clamp(14px, 2.2vw, 26px);
+  letter-spacing: 0.03em;
+  z-index: 11;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+#message.show {
+  opacity: 1;
+}
+
+#tuningPanel {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 20;
+  width: min(92vw, 360px);
+  max-height: 55vh;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+  padding: 8px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.tuningHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tuningTitle {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tuningButtons {
+  display: flex;
+  gap: 6px;
+}
+
+.tuningButtons button {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+#tuningBody {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.tuningRow {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  align-items: center;
+  gap: 8px;
+}
+
+.tuningRow label {
+  opacity: 0.9;
+}
+
+.tuningRow input {
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}

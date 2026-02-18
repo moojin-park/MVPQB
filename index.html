@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QB Swipe Football</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hud">
+    <div id="scoreBox">Score: <span id="scoreValue">0</span></div>
+    <div id="timeBox">Time: <span id="timeValue">2:00</span></div>
+    <div id="meterBox">
+      <div class="meterLabel">Touchdown Meter</div>
+      <div id="meterBars"></div>
+    </div>
+  </div>
+
+  <div id="message"></div>
+
+  <canvas id="gameCanvas" aria-label="American Football Swipe Game"></canvas>
+
+  <script src="game.js"></script>
+</body>
+</html>
